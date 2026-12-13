@@ -248,13 +248,9 @@ export default function Certificates() {
 
     return (
         <section id="certificates" className="relative transition-colors duration-500">
-            <div className="absolute top-0 right-0 w-[700px] h-[700px] bg-neonPurple/5 rounded-full blur-[160px] pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-neonCyan/5 rounded-full blur-[140px] pointer-events-none" />
-
             {/* Header — scrolls away before pin starts */}
             <div className="container mx-auto px-4 md:px-6 pt-24 md:pt-32 pb-12 md:pb-16 max-w-[1400px] relative z-10">
-                <span className="text-xs font-black tracking-[0.6em] uppercase text-neonPurple mb-4 block">Credentials</span>
-                <h2 className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tighter uppercase leading-[0.95] text-slate-900 dark:text-white">
+                <h2 className="text-4xl md:text-6xl lg:text-7xl font-black leading-[0.95] text-slate-900 dark:text-white">
                     Certificates
                 </h2>
                 <p className="mt-5 text-slate-500 dark:text-white/40 text-base md:text-lg font-medium max-w-xl">

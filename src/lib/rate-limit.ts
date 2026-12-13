@@ -1,6 +1,5 @@
 import { Redis } from "@upstash/redis";
 import { Ratelimit } from "@upstash/ratelimit";
-import { getClientIp } from "./rate-limit-ip";
 
 export { getClientIp } from "./rate-limit-ip";
 

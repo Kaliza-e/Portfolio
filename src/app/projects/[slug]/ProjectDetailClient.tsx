@@ -87,6 +87,18 @@ export default function ProjectDetailClient({ slug }: ProjectDetailClientProps) 
                     />
                 </div>
 
+                {/* Case Study (optional, managed via CMS) */}
+                {project.caseStudy && project.caseStudy.trim().length > 0 && (
+                    <section className="mb-10 space-y-4 max-w-3xl">
+                        <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+                            Case Study
+                        </h2>
+                        <div className="space-y-4 text-base text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line">
+                            {project.caseStudy}
+                        </div>
+                    </section>
+                )}
+
                 {/* Tech Stack Badges */}
                 <div className="mb-10">
                     <h3 className="text-xs font-black uppercase tracking-[0.2em] text-slate-400 dark:text-white/40 mb-4">

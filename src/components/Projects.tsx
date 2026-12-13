@@ -59,17 +59,6 @@ function ProjectCard({ project, index }: {
 
                     {/* Mobile bottom fade */}
                     <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-[#0a0a0c]/70 to-transparent z-[3] pointer-events-none lg:hidden" />
-
-                    {/* Preview badge */}
-                    <div className="absolute top-4 left-4 z-[4] flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/10 text-[9px] font-black uppercase tracking-[0.25em] text-white/70">
-                        <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-                        {project.live !== "#" ? "Live Site" : "Preview"}
-                    </div>
-
-                    {/* Index badge */}
-                    <div className="absolute top-4 right-4 z-[4] w-9 h-9 rounded-full bg-black/50 backdrop-blur-md border border-white/10 flex items-center justify-center text-xs font-black text-white/50">
-                        {String(index + 1).padStart(2, '0')}
-                    </div>
                 </div>
 
                 {/* Content Section (Right) */}
@@ -118,11 +107,6 @@ function ProjectCard({ project, index }: {
 
                         <ProjectActions project={project} />
                     </motion.div>
-
-                    {/* Faint Background Number */}
-                    <div className="absolute bottom-4 right-4 lg:bottom-8 lg:right-8 text-slate-900/[0.03] dark:text-white/[0.03] text-[6rem] lg:text-[10rem] font-black leading-none pointer-events-none select-none z-0">
-                        {String(index + 1).padStart(2, '0')}
-                    </div>
                 </div>
             </motion.div>
         </div>
@@ -140,9 +124,9 @@ export default function Projects() {
                     viewport={{ once: true }}
                     className="text-center max-w-6xl mx-auto"
                 >
-                    <h2 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold text-slate-900/10 dark:text-white/20 uppercase tracking-tighter leading-[1.05]">
+                    <h2 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold text-slate-900/15 dark:text-white/25 leading-[1.05]">
                         Featured{" "}
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-neonPurple to-neonBlue opacity-100">
+                        <span className="text-neonPurple opacity-100">
                             Works
                         </span>
                     </h2>

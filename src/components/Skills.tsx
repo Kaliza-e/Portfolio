@@ -2,19 +2,9 @@
 
 import React, { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-    Code2,
-    Database,
-    Smartphone,
-    Palette,
-    Terminal,
-    Cloud,
-    Box,
-    Layers,
-    Server,
-    Filter,
-    Sparkles
-} from "lucide-react";
+import { Sparkles } from "lucide-react";
+import portfolioData from "../../content/portfolio.json";
+import { resolveIcon } from "@/lib/cms/icons";
 
 export interface SkillCategory {
     id: number;
@@ -28,107 +18,11 @@ export interface SkillCategory {
     tags: string[];
 }
 
-const skills: SkillCategory[] = [
-    {
-        id: 0,
-        label: "Frontend Development",
-        desc: "Interactive interfaces & modern web applications",
-        statusLabel: "Core Stack • Used in 7+ Projects",
-        group: "core",
-        icon: Code2,
-        color: "#06b6d4",
-        shadow: "rgba(6, 182, 212, 0.35)",
-        tags: ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS", "Vite"],
-    },
-    {
-        id: 1,
-        label: "Backend Engineering",
-        desc: "APIs, application architecture & server-side systems",
-        statusLabel: "Production APIs & Microservices",
-        group: "core",
-        icon: Server,
-        color: "#8b5cf6",
-        shadow: "rgba(139, 92, 246, 0.35)",
-        tags: ["Node.js", "Express.js", "NestJS", "Spring Boot", "REST APIs", "Java", "JWT Auth"],
-    },
-    {
-        id: 2,
-        label: "Databases & Data",
-        desc: "Relational and NoSQL data systems",
-        statusLabel: "Data Infrastructure & ORMs",
-        group: "core",
-        icon: Database,
-        color: "#3b82f6",
-        shadow: "rgba(59, 130, 246, 0.35)",
-        tags: ["PostgreSQL", "MongoDB", "Prisma", "Neon", "MySQL", "SQL"],
-    },
-    {
-        id: 3,
-        label: "Mobile Development",
-        desc: "Cross-platform mobile applications",
-        statusLabel: "Mobile Applications",
-        group: "design",
-        icon: Smartphone,
-        color: "#ec4899",
-        shadow: "rgba(236, 72, 153, 0.35)",
-        tags: ["React Native", "JavaScript", "TypeScript", "Mobile UI", "REST APIs"],
-    },
-    {
-        id: 4,
-        label: "UI/UX & Product Design",
-        desc: "Interfaces, prototypes & user-centered product design",
-        statusLabel: "Product & UI Design",
-        group: "design",
-        icon: Palette,
-        color: "#f59e0b",
-        shadow: "rgba(245, 158, 11, 0.35)",
-        tags: ["Figma", "Prototyping", "Wireframing", "Design Systems", "Responsive Design", "UI Design", "UX Design"],
-    },
-    {
-        id: 5,
-        label: "Programming Languages",
-        desc: "Languages used across application development and computing",
-        statusLabel: "Core & Academic Stack",
-        group: "tools",
-        icon: Terminal,
-        color: "#a855f7",
-        shadow: "rgba(168, 85, 247, 0.35)",
-        tags: ["TypeScript", "JavaScript", "Java", "Python", "C", "C++", "SQL"],
-    },
-    {
-        id: 6,
-        label: "DevOps & Cloud Tools",
-        desc: "Deployment, collaboration & development infrastructure",
-        statusLabel: "Dev Environment & CI/CD",
-        group: "tools",
-        icon: Cloud,
-        color: "#14b8a6",
-        shadow: "rgba(20, 184, 166, 0.35)",
-        tags: ["Git", "GitHub", "Docker", "Vercel", "Render", "Postman", "Swagger", "VS Code", "Linux"],
-    },
-    {
-        id: 7,
-        label: "IoT & Embedded Systems",
-        desc: "Hardware, sensors & connected systems",
-        statusLabel: "Hardware Integration & Sensors",
-        group: "emerging",
-        icon: Box,
-        color: "#10b981",
-        shadow: "rgba(16, 185, 129, 0.35)",
-        tags: ["Arduino", "Embedded C", "Sensors", "Microcontrollers", "Hardware Integration", "IoT"],
-    },
-    {
-        id: 8,
-        label: "Web3 & Blockchain",
-        desc: "Blockchain applications & decentralized technologies",
-        statusLabel: "Exploratory & Smart Contracts",
-        group: "emerging",
-        icon: Layers,
-        color: "#6366f1",
-        shadow: "rgba(99, 102, 241, 0.35)",
-        tags: ["Solidity", "Smart Contracts", "Web3.js", "IPFS"],
-    },
-];
+const skills: SkillCategory[] = portfolioData.skills.map((s) => ({
+    ...s,
+    group: s.group as SkillCategory["group"],
+    icon: resolveIcon(s.iconName),
+}));
 
 const filterOptions = [
     { id: "all", label: "All Capabilities" },
@@ -219,22 +113,16 @@ function InteractiveSkillCard({
                 {/* Top Row: Icon + Index */}
                 <div className="flex items-start justify-between relative z-10">
                     <motion.div
-                        animate={isHovered ? { scale: 1.12, rotate: [-2, 4, -2] } : { scale: 1, rotate: 0 }}
+                        animate={isHovered ? { scale: 1.08 } : { scale: 1 }}
                         transition={{ duration: 0.4 }}
                         className="w-12 h-12 rounded-xl flex items-center justify-center shadow-sm"
                         style={{
-                            background: `linear-gradient(135deg, ${skill.color}25, ${skill.color}08)`,
-                            border: `1px solid ${skill.color}35`,
+                            background: `${skill.color}18`,
+                            border: `1px solid ${skill.color}30`,
                         }}
                     >
                         <Icon size={22} style={{ color: skill.color }} />
                     </motion.div>
-                    <span
-                        className="text-xs font-black tabular-nums transition-colors duration-300"
-                        style={{ color: isHovered || hasActiveTag ? skill.color : "rgba(148,163,184,0.4)" }}
-                    >
-                        {String(skill.id + 1).padStart(2, "0")}
-                    </span>
                 </div>
 
                 {/* Content: Title & Description */}
@@ -309,30 +197,18 @@ export default function Skills() {
 
     return (
         <section id="skills" className="pt-32 pb-40 md:pb-48 relative overflow-hidden transition-colors duration-500">
-            {/* Ambient Background Glows */}
-            <div className="absolute top-1/4 left-0 w-[600px] h-[600px] bg-purple-500/5 rounded-full blur-[120px] pointer-events-none" />
-            <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-cyan-500/5 rounded-full blur-[120px] pointer-events-none" />
-
             <div className="container mx-auto px-6 relative z-10">
                 {/* Header */}
                 <div className="text-center mb-14 max-w-3xl mx-auto">
-                    <motion.span
-                        initial={{ opacity: 0, y: -10 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        className="text-xs font-black tracking-[0.6em] uppercase text-purple-500 mb-4 block"
-                    >
-                        Capabilities
-                    </motion.span>
                     <motion.h2
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.1 }}
-                        className="text-4xl md:text-6xl font-black text-slate-900 dark:text-white tracking-tighter uppercase"
+                        className="text-4xl md:text-6xl font-black text-slate-900 dark:text-white"
                     >
                         Technical{" "}
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 via-pink-500 to-cyan-500">
+                        <span className="text-neonPurple">
                             Arsenal
                         </span>
                     </motion.h2>
@@ -345,13 +221,6 @@ export default function Skills() {
                     >
                         Tools and technologies I use across products, platforms, and real-world solutions.
                     </motion.p>
-                    <motion.div
-                        initial={{ scaleX: 0 }}
-                        whileInView={{ scaleX: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.2, duration: 0.6 }}
-                        className="h-0.5 w-24 bg-gradient-to-r from-purple-500 to-cyan-500 mx-auto mt-6 rounded-full"
-                    />
                 </div>
 
                 {/* Interactive Category Filter Pills */}

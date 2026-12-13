@@ -29,10 +29,6 @@ function InstagramIcon({ size = 20, className = "" }: { size?: number; className
 export default function ContactSection() {
     return (
         <section id="contact" className="py-32 relative overflow-hidden transition-colors duration-500">
-            {/* Background Accent */}
-            <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-neonPurple/5 rounded-full blur-[120px] pointer-events-none" />
-            <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-neonBlue/5 rounded-full blur-[120px] pointer-events-none" />
-
             <div className="container mx-auto px-6 relative z-10">
                 <div className="text-center mb-20">
                     <motion.div
@@ -41,9 +37,8 @@ export default function ContactSection() {
                         viewport={{ once: true }}
                         className="inline-block"
                     >
-                        <span className="text-xs font-bold tracking-[0.3em] uppercase text-neonPurple mb-4 block">Get in Touch</span>
-                        <h2 className="text-5xl md:text-7xl font-bold text-slate-900 dark:text-white tracking-tight">
-                            Let's <span className="text-transparent bg-clip-text bg-gradient-to-r from-neonPurple to-neonBlue">Connect</span>
+                        <h2 className="text-5xl md:text-7xl font-bold text-slate-900 dark:text-white">
+                            Let&apos;s <span className="text-neonPurple">Connect</span>
                         </h2>
                     </motion.div>
                 </div>

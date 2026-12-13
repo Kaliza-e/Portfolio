@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Image from "next/image";
-import { Users, Palette, Sparkles, Cpu, Laptop, Code, Music, Heart, FileDown } from "lucide-react";
+import { Users, Palette, Sparkles, Cpu, Laptop, Code, Music, FileDown } from "lucide-react";
 import { projects } from "@/data/projects";
 import { projectCountLabel, siteConfig } from "@/data/site";
 import { LiquidButton } from "@/components/ui/LiquidButton";
@@ -16,11 +16,6 @@ export default function AboutPage() {
 
             {/* Hero Section */}
             <section className="relative pt-32 pb-20 overflow-hidden">
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10">
-                    <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-neonPurple/5 rounded-full blur-[120px] animate-pulse" />
-                    <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-neonBlue/5 rounded-full blur-[120px] animate-pulse" style={{ animationDelay: '2s' }} />
-                </div>
-
                 <div className="container mx-auto px-6">
                     <div className="flex flex-col lg:flex-row items-center gap-16">
                         <motion.div
@@ -28,9 +23,8 @@ export default function AboutPage() {
                             animate={{ opacity: 1, x: 0 }}
                             className="lg:w-1/2"
                         >
-                            <span className="text-xs font-bold tracking-[0.5em] uppercase text-neonPurple mb-4 block">The Narrative</span>
-                            <h1 className="text-4xl sm:text-6xl md:text-8xl font-black mb-8 tracking-tighter leading-none">
-                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-neonPurple to-neonBlue">Kaliza Esther</span>
+                            <h1 className="text-4xl sm:text-6xl md:text-8xl font-black mb-8 leading-none">
+                                <span className="text-neonPurple">Kaliza Esther</span>
                             </h1>
                             <p className="text-xl text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl mb-8">
                                 Student at Rwanda Coding Academy, full-stack developer, and technical lead driven by curiosity, empathy, and practical problem-solving.
@@ -144,12 +138,17 @@ export default function AboutPage() {
                                     As a student at Rwanda Coding Academy, I have continued developing my technical skills across computer science education, collaborative engineering, and leadership roles. I work across full-stack web development, backend APIs, databases, mobile application development, and UI/UX design.
                                 </p>
 
-                                <p>
-                                    Beyond technical work, my background in music and school cultural activities has shaped how I approach collaboration, creativity, and communication. I view engineering and creative expression as deeply connected — both require harmony, precision, and an understanding of the human audience.
-                                </p>
+                                <div className="pt-2 space-y-4">
+                                    <h3 className="text-2xl font-bold text-slate-900 dark:text-white">
+                                        The Choir in My Code
+                                    </h3>
+                                    <p>
+                                        Beyond technical work, my background in choir, music, and school cultural activities has shaped how I approach collaboration, creativity, and communication. In a choir, no single voice carries the song alone — harmony comes from listening, timing, and precision. I carry that same discipline into software engineering, aligning backend architecture, user interface design, and team collaboration around the people the software serves.
+                                    </p>
+                                </div>
 
                                 <p>
-                                    I have contributed to meaningful platforms such as TOUR (research publishing), RareBridge (rare-disease support), Rwanda E-Pharmacy (digital pharmacy infrastructure), and OpportunityMap (opportunity discovery). I aim to continue building software that combines technical rigor with lasting social impact.
+                                    As a Yale Young African Scholars (YYAS) Alumni Ambassador and a builder across platforms including TOUR — Between Minds, RareBridge, Terimbere Cooperative (CCLS), Rwanda E-Pharmacy, OpportunityMap, Movia, and Isonga Connect, I aim to continue creating software that pairs technical rigor with lasting community impact.
                                 </p>
                                 <div className="grid grid-cols-2 gap-4 pt-8">
                                     <div className="p-6 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-100 dark:border-white/10">

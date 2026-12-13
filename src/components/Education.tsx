@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, useScroll, useSpring, useTransform, useInView, useMotionValueEvent, useReducedMotion } from "framer-motion";
 import { educationEntries, accentStyles } from "@/data/education";
 
@@ -180,38 +181,20 @@ export default function Education() {
             id="education"
             className="relative py-32 md:py-40 lg:py-44 overflow-hidden transition-colors duration-500"
         >
-            <div className="absolute top-1/4 -left-32 w-[560px] h-[560px] bg-neonPurple/6 rounded-full blur-[140px] pointer-events-none" />
-            <div className="absolute bottom-1/4 -right-32 w-[560px] h-[560px] bg-neonCyan/6 rounded-full blur-[140px] pointer-events-none" />
-
             <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1400px] relative z-10">
                 <div className="text-center mb-20 md:mb-28 lg:mb-32 max-w-4xl mx-auto">
-                    <motion.span
-                        initial={{ opacity: 0, y: -12 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        className="text-xs font-black tracking-[0.6em] uppercase text-neonPurple mb-4 block"
-                    >
-                        Education
-                    </motion.span>
                     <motion.h2
                         initial={{ opacity: 0, y: 24 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.08 }}
-                        className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tighter uppercase leading-[0.95] text-slate-900 dark:text-white"
+                        className="text-4xl md:text-6xl lg:text-7xl font-black leading-[0.95] text-slate-900 dark:text-white"
                     >
                         Academic{" "}
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-neonPurple via-neonBlue to-neonCyan">
+                        <span className="text-neonPurple">
                             Background
                         </span>
                     </motion.h2>
-                    <motion.div
-                        initial={{ scaleX: 0 }}
-                        whileInView={{ scaleX: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.18, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                        className="h-0.5 w-28 md:w-32 bg-gradient-to-r from-neonPurple to-neonCyan mx-auto mt-8 rounded-full origin-center"
-                    />
                 </div>
 
                 <div className="relative md:pl-6 lg:pl-8">
@@ -239,9 +222,9 @@ export default function Education() {
                     viewport={{ once: true }}
                     className="mt-24 md:mt-32 lg:mt-36 text-center"
                 >
-                    <a
+                    <Link
                         href="/#certificates"
-                        className="inline-flex items-center gap-3 text-sm md:text-base font-black uppercase tracking-[0.2em] text-slate-900 dark:text-white hover:text-neonPurple dark:hover:text-neonPurple transition-colors"
+                        className="inline-flex items-center gap-3 text-sm md:text-base font-bold text-slate-900 dark:text-white hover:text-neonPurple dark:hover:text-neonPurple transition-colors"
                     >
                         View certifications
                         <motion.span
@@ -251,7 +234,7 @@ export default function Education() {
                         >
                             →
                         </motion.span>
-                    </a>
+                    </Link>
                 </motion.div>
             </div>
         </section>

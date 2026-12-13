@@ -1,8 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Briefcase, ChevronRight, Sparkles, Code2, Layout } from "lucide-react";
-import { experienceEntries, type ExperienceEntry } from "@/data/experience";
+import { ChevronRight } from "lucide-react";
+import { experienceEntries } from "@/data/experience";
 
 const accentMap = {
     purple: {
@@ -31,40 +31,21 @@ const accentMap = {
 export default function Experience() {
     return (
         <section id="experience" className="py-28 md:py-36 relative overflow-hidden transition-colors duration-500">
-            {/* Background Ambient Glows */}
-            <div className="absolute top-1/3 left-10 w-[500px] h-[500px] bg-neonPurple/5 rounded-full blur-[140px] pointer-events-none" />
-            <div className="absolute bottom-1/3 right-10 w-[500px] h-[500px] bg-neonBlue/5 rounded-full blur-[140px] pointer-events-none" />
-
             <div className="container mx-auto px-6 relative z-10">
                 {/* Header */}
                 <div className="text-center mb-20 max-w-4xl mx-auto">
-                    <motion.span
-                        initial={{ opacity: 0, y: -10 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        className="text-xs font-black tracking-[0.6em] uppercase text-neonPurple mb-4 block"
-                    >
-                        Experience & Leadership
-                    </motion.span>
                     <motion.h2
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.1 }}
-                        className="text-4xl md:text-6xl font-black text-slate-900 dark:text-white tracking-tighter uppercase"
+                        className="text-4xl md:text-6xl font-black text-slate-900 dark:text-white"
                     >
                         Professional{" "}
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-neonPurple via-neonBlue to-neonCyan">
+                        <span className="text-neonPurple">
                             Roles
                         </span>
                     </motion.h2>
-                    <motion.div
-                        initial={{ scaleX: 0 }}
-                        whileInView={{ scaleX: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.2, duration: 0.6 }}
-                        className="h-0.5 w-28 bg-gradient-to-r from-neonPurple to-neonCyan mx-auto mt-6 rounded-full"
-                    />
                 </div>
 
                 {/* Experience Cards List */}

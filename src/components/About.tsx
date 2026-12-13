@@ -4,42 +4,16 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { useRef } from "react";
 import { projects } from "@/data/projects";
-import { projectCountLabel } from "@/data/site";
+import { aboutContent, projectCountLabel, siteConfig } from "@/data/site";
 import { LiquidButton } from "@/components/ui/LiquidButton";
-
-function FloatingShape() {
-    return (
-        <motion.div
-            animate={{
-                y: [0, -20, 0],
-                rotate: [0, 10, 0],
-            }}
-            transition={{
-                duration: 6,
-                repeat: Infinity,
-                ease: "easeInOut"
-            }}
-            className="absolute top-20 right-20 w-32 h-32 pointer-events-none opacity-20 hidden lg:block"
-        >
-            <div className="w-full h-full rounded-3xl border-2 border-neonPurple rotate-45" />
-            <div className="absolute inset-0 rounded-3xl border-2 border-neonBlue -rotate-12 translate-x-4 translate-y-4" />
-        </motion.div>
-    );
-}
-
 
 export default function About() {
     const containerRef = useRef(null);
 
-    const bioText = "I'm Kaliza Esther, a software developer and technical lead studying at Rwanda Coding Academy. Driven by curiosity and empathy, I design and build full-stack web applications, mobile platforms, backend APIs, and human-centered user experiences that solve real challenges.";
+    const bioText = aboutContent.bioText;
 
     return (
         <section id="about" ref={containerRef} className="about-section py-32 relative overflow-hidden">
-            <FloatingShape />
-            {/* Background Accent */}
-            <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-neonPurple/5 rounded-full blur-[120px] pointer-events-none" />
-            <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-neonBlue/5 rounded-full blur-[120px] pointer-events-none" />
-
             <div className="container mx-auto px-6 relative z-10">
                 <div className="text-center mb-20">
                     <motion.div
@@ -48,9 +22,8 @@ export default function About() {
                         viewport={{ once: true }}
                         className="inline-block"
                     >
-                        <span className="text-xs font-bold tracking-[0.3em] uppercase text-neonPurple mb-4 block">Discovery</span>
-                        <h2 className="text-5xl md:text-7xl font-bold text-slate-900 dark:text-white tracking-tight">
-                            The <span className="text-transparent bg-clip-text bg-gradient-to-r from-neonPurple to-neonBlue">Persona</span>
+                        <h2 className="text-5xl md:text-7xl font-bold text-slate-900 dark:text-white">
+                            The <span className="text-neonPurple">Persona</span>
                         </h2>
                     </motion.div>
                 </div>
@@ -63,14 +36,8 @@ export default function About() {
                         initial={{ opacity: 0, scale: 0.95 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
-                        className="md:col-span-2 md:row-span-2 group relative overflow-hidden rounded-[2.5rem] bg-white dark:bg-white/[0.03] border border-black/5 dark:border-white/10 p-10 md:p-14 flex flex-col justify-between shadow-sm hover:shadow-2xl transition-all duration-700"
+                        className="md:col-span-2 md:row-span-2 group relative overflow-hidden rounded-[2rem] bg-white dark:bg-white/[0.03] border border-black/5 dark:border-white/10 p-10 md:p-14 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-700"
                     >
-                        <div className="absolute top-0 right-0 p-8">
-                            <div className="w-12 h-12 rounded-full border border-black/5 dark:border-white/10 flex items-center justify-center text-slate-400">
-                                <div className="w-1.5 h-1.5 rounded-full bg-neonPurple animate-pulse" />
-                            </div>
-                        </div>
-
                         <div className="space-y-8 relative z-10">
                             <h3 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white leading-tight">
                                 Architecting <br />
@@ -96,13 +63,6 @@ export default function About() {
                             <LiquidButton href="/contact" color="purple" className="px-8 py-4">
                                 Get in Touch
                             </LiquidButton>
-                            <div className="flex -space-x-4">
-                                {[1, 2, 3].map(i => (
-                                    <div key={i} className={`w-12 h-12 rounded-full border-4 border-white dark:border-[#0a0a0c] bg-slate-200 dark:bg-white/10 flex items-center justify-center text-[10px] font-bold`}>
-                                        {i === 3 ? "Dev" : "•"}
-                                    </div>
-                                ))}
-                            </div>
                         </div>
                     </motion.div>
 
@@ -115,7 +75,7 @@ export default function About() {
                         className="md:col-span-2 md:row-span-1 group relative overflow-hidden rounded-[2.5rem] bg-slate-100 dark:bg-white/5 border border-black/5 dark:border-white/10"
                     >
                         <Image
-                            src="/esther.png"
+                            src={siteConfig.profileImage || "/esther.png"}
                             alt="Kaliza Esther Profile"
                             fill
                             priority

@@ -1,3 +1,5 @@
+import portfolioData from "../../content/portfolio.json";
+
 export interface EducationEntry {
     id: number;
     institution: string;
@@ -12,61 +14,7 @@ export interface EducationEntry {
     accent: "purple" | "cyan" | "blue";
 }
 
-export const educationEntries: EducationEntry[] = [
-    {
-        id: 1,
-        institution: "Rwanda Coding Academy",
-        program: "Advanced Level — Software Development",
-        status: "current",
-        statusLabel: "Currently Enrolled",
-        date: "2024 — 2027",
-        description:
-            "Pursuing an intensive software engineering education focused on full-stack web development, mobile application development, UI/UX design, embedded systems, cybersecurity, networking, and cloud technologies. Actively participating in hackathons, innovation challenges, and real-world software projects.",
-        highlights: [
-            "Full Stack Development",
-            "Mobile Development",
-        ],
-        image: "/education_rca.png",
-        logo: "/logo_rca.png",
-        accent: "purple",
-    },
-    {
-        id: 2,
-        institution: "Lycee Notre Dame de citeaux",
-        program: "Ordinary Level Education",
-        status: "completed",
-        statusLabel: "Completed",
-        date: "2021 — 2023",
-        description:
-            "Completed Ordinary Level studies while developing strong analytical, leadership, and problem-solving skills. Built a solid foundation in mathematics, sciences, and technology that inspired a passion for software engineering.",
-        highlights: [
-            "Mathematics",
-            "Sciences",
-            "Leadership",
-        ],
-        image: "/education_lndc.png",
-        logo: "/logo_lndc.png",
-        accent: "cyan",
-    },
-    {
-        id: 3,
-        institution: "Espoir Primary School",
-        program: "Primary School",
-        status: "completed",
-        statusLabel: "Completed",
-        date: "2014 — 2021",
-        description:
-            "Completed primary education with excellent academic performance while actively participating in extracurricular activities that fostered creativity, teamwork, and communication skills.",
-        highlights: [
-            "Academic Excellence",
-            "Creativity",
-            "Teamwork",
-        ],
-        image: "/logo_espoir.png",
-        logo: "/logo_espoir.png",
-        accent: "blue",
-    },
-];
+export const educationEntries: EducationEntry[] = portfolioData.education as EducationEntry[];
 
 export const accentStyles = {
     purple: {

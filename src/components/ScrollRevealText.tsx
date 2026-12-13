@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useSpring, type MotionValue } from "framer-motion";
+import { aboutContent } from "@/data/site";
 
 function RevealWord({
     word,
@@ -47,10 +48,8 @@ export default function ScrollRevealText() {
     const floatOpacity = useTransform(springProgress, [0, 0.5, 1], [0, 0.2, 0]);
     const floatXRight = useTransform(springProgress, [0, 1], [200, -200]);
 
-    const paragraph1 =
-        "I create digital experiences that combine creativity, smart technology, and clean engineering. I enjoy building ideas that are useful, polished, and made to leave a lasting impression.";
-    const paragraph2 =
-        "From web products to immersive interfaces, I bring a thoughtful mix of design, problem-solving, and technical depth to every project I take on.";
+    const paragraph1 = aboutContent.scrollRevealParagraph1;
+    const paragraph2 = aboutContent.scrollRevealParagraph2;
 
     const words1 = paragraph1.split(" ");
     const words2 = paragraph2.split(" ");

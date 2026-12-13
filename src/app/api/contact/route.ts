@@ -43,9 +43,9 @@ export async function POST(request: Request) {
             return NextResponse.json({ success: true });
         }
 
-        const name = typeof body.name === "string" ? body.name.trim().slice(0, MAX_NAME) : "";
-        const email = typeof body.email === "string" ? body.email.trim().slice(0, MAX_EMAIL) : "";
-        const subject = typeof body.subject === "string" ? body.subject.trim().slice(0, MAX_SUBJECT) : "";
+        const name = typeof body.name === "string" ? body.name.replace(/[\r\n]+/g, " ").trim().slice(0, MAX_NAME) : "";
+        const email = typeof body.email === "string" ? body.email.replace(/[\r\n]+/g, "").trim().slice(0, MAX_EMAIL) : "";
+        const subject = typeof body.subject === "string" ? body.subject.replace(/[\r\n]+/g, " ").trim().slice(0, MAX_SUBJECT) : "";
         const message = typeof body.message === "string" ? body.message.trim().slice(0, MAX_MESSAGE) : "";
 
         if (!name || !email || !message) {
@@ -80,7 +80,7 @@ export async function POST(request: Request) {
         let result;
         try {
             result = JSON.parse(textResult);
-        } catch (e) {
+        } catch {
             console.error("Web3Forms returned non-JSON:", textResult);
             return NextResponse.json({ error: "Email service provider returned an unexpected response." }, { status: 500 });
         }

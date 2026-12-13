@@ -46,9 +46,8 @@ export default function ContactPage() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                     >
-                        <span className="text-xs font-black tracking-[0.5em] uppercase text-neonPurple mb-4 block">Connection</span>
-                        <h1 className="text-4xl sm:text-6xl md:text-8xl font-black mb-8 tracking-tighter leading-none uppercase">
-                            Let's <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-neonPurple to-neonBlue">Talk</span>
+                        <h1 className="text-4xl sm:text-6xl md:text-8xl font-black mb-8 leading-none">
+                            Let&apos;s <br /> <span className="text-neonPurple">Talk</span>
                         </h1>
                         <p className="text-xl text-slate-500 dark:text-white/40 max-w-2xl mx-auto font-medium">
                             Whether you have a project in mind or just want to discuss scalable systems, my inbox is always open.
